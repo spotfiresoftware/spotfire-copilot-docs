@@ -242,5 +242,5 @@ This user guide describes how to *consume* the server's tools. To *deploy* it, f
 
 - [Energy DDR Neo4j MCP Server Deployment Guide](Spotfire%20Copilot%20-%20Energy%20DDR%20Neo4j%20MCP%20Server%20Deployment%20Guide.md) — deploy this server.
 - [Daily Drilling Reports (DDR) Agent User Guide](../../agents/Spotfire%20Copilot%20-%20Daily%20Drilling%20Reports%20%28DDR%29%20Agent%20User%20Guide.md) — the agent backed by this server.
-- [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md) — OCI login and version policy.
+- [Artifact Sources and Access](../../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) — OCI login and version policy.
 - [MCP Servers index](../README.md)

@@ -89,8 +89,7 @@ Ecosystem Agents/
 │   └── <Server>/
 │       ├── … MCP Server User Guide.md        Tools and how to consume them
 │       └── … MCP Server Deployment Guide.md  How to stand the server up
-├── agent-server-deployment/    Deploy the LangGraph DeepAgents server that hosts the agents (OSS or Licensed)
-└── Artifact Sources and Access Shared reference — OCI login and version policy
+└── agent-server-deployment/    Deploy the LangGraph DeepAgents server that hosts the agents (OSS or Licensed)
 ```
 
 | Folder | Audience | You're here to… |
@@ -127,7 +126,7 @@ The agents in the matrix are all hosted by a single DeepAgents server. Deploy on
 
 ## Shared reference
 
-- **[Artifact Sources and Access](Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md)** — OCI registry login, artifact pull validation, and version selection policy shared by all guides in this section.
+- **[OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md)** — OCI registry login, artifact pull validation, and version selection policy shared across Copilot deployments.
 
 ## Suggested order
 

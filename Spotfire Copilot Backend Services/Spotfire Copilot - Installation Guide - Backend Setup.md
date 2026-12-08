@@ -134,7 +134,7 @@
 >
 > All Spotfire Copilot container images are distributed through a credentialed OCI registry at **`copilotoci.azurecr.io/spotfirecopilot/`**. You will not be able to pull any image — and therefore not be able to deploy on any platform in this guide — until you have obtained credentials.
 >
-> **To request access**, open a Support Portal case at [support.tibco.com](https://support.tibco.com/) and select **Spotfire Enterprise** as the Product. Then follow the [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) to authenticate Docker, Kubernetes, or your cloud platform against the registry.
+> **To request access**, open a Support Portal case at [support.tibco.com](https://support.tibco.com/) and select **Spotfire Server** as the product. A **Spotfire Enterprise SKU** is required. Then follow the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) to authenticate against the registry.
 >
 > The legacy public ECR location `public.ecr.aws/tds/` is available for **2.3.0 only** and is not recommended for new deployments.
 
@@ -558,7 +558,7 @@ Defaults work for most deployments. To tune retrieval (chunks per query, score t
 > `copilotoci.azurecr.io/spotfirecopilot/llm-orchestrator:2.3.8`. You must have already
 > logged in to the registry with credentials issued by Spotfire Support — see
 > **[§6.1](#61-pulling-the-docker-images) Pulling the Docker Images** below and the
-> [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/).
+> [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md).
 >
 > **Upgrading to 2.3.8?** Check your `SECRET_KEY` first — 2.3.8 will not start with a key shorter than 32 characters or a published sample value. See **[Appendix D](#appendix-d--release-notes) — Release notes → What's new in 2.3.8**.
 >
@@ -582,17 +582,17 @@ The container image source depends on the version you are installing.
 
 | Version | Registry | Authentication | Reference |
 |---|---|---|---|
-| **2.3.8** *(latest — use for new deployments)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) |
-| **2.3.7** *(previous release)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) |
-| **2.3.2** *(fully supported)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) |
-| **2.3.1** | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) |
+| **2.3.8** *(latest — use for new deployments)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) |
+| **2.3.7** *(previous release)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) |
+| **2.3.2** *(fully supported)* | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) |
+| **2.3.1** | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) |
 | **2.3.0** | `public.ecr.aws/tds/` (Amazon ECR Public) | None — anonymous pull | n/a |
 
 #### 2.3.8 / 2.3.7 / 2.3.4 / 2.3.2 / 2.3.1 — OCI registry
 
 Starting with 2.3.1, all Spotfire Copilot container images are distributed via an OCI registry hosted in Azure Container Registry. **You must obtain credentials before deploying.**
 
-1. **Request access.** Open a case via the [Spotfire Support Portal](https://support.tibco.com) selecting **Spotfire Enterprise** as the Product and request access to the Spotfire Copilot OCI registry. Support will issue a registry username and password/token.
+1. **Request access.** Open a case via the [Spotfire Support Portal](https://support.tibco.com) selecting **Spotfire Server** as the product and request access to the Spotfire Copilot OCI registry. A **Spotfire Enterprise SKU** is required. Support will issue a registry username and password/token.
 2. **Log in to the registry** on every host that needs to pull images:
    ```bash
    docker login copilotoci.azurecr.io
@@ -609,7 +609,7 @@ Starting with 2.3.1, all Spotfire Copilot container images are distributed via a
   docker pull copilotoci.azurecr.io/spotfirecopilot/data-loader-pdf-unstruct:2.3.8
    ```
 
-For login command details, version policy, troubleshooting registry auth errors, and the complete artifact catalog, consult the [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/).
+For login command details, version policy, and troubleshooting registry auth errors, consult the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md).
 
 > **Cloud and Kubernetes deployments:** create an image-pull secret using your registry credentials and reference it from your deployment manifest. For example, on Kubernetes:
 > ```bash
@@ -2618,7 +2618,7 @@ Released 9 June 2026. Backwards-compatible with 2.3.0 and 2.3.1 deployments.
 
 Released May 2026. Backwards-compatible with 2.3.0 deployments.
 
-- **New container image source (OCI registry, credentialed)** — starting with 2.3.1, container images are distributed via the **Azure Container Registry** at `copilotoci.azurecr.io/spotfirecopilot/`. Operators must obtain registry credentials by opening a Support Portal case (select **Spotfire Enterprise** as the Product) and follow the [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/). The previous public ECR location (`public.ecr.aws/tds/`) remains available for **2.3.0** only.
+- **New container image source (OCI registry, credentialed)** — starting with 2.3.1, container images are distributed via the **Azure Container Registry** at `copilotoci.azurecr.io/spotfirecopilot/`. Operators must obtain registry credentials by opening a Support Portal case (select **Spotfire Server** as the product; a **Spotfire Enterprise SKU** is required) and follow the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md). The previous public ECR location (`public.ecr.aws/tds/`) remains available for **2.3.0** only.
 - **Conversation retention cleanup** — new `CONVERSATION_RETENTION_DAYS` env var enables a daily background daemon (03:00 UTC) that deletes threads older than the configured TTL. Disabled by default. New admin endpoints: `GET /threads/retention/status`, `GET /threads/retention/preview`, `POST /threads/retention/cleanup`.
 - **WebSocket reverse tunnel for developer agents** — new `/tunnel/connect` WebSocket endpoint lets locally-running agent containers register with a deployed orchestrator. Controlled by `TUNNEL_ENABLED` and five `TUNNEL_*` tuning vars. Requires the `agents:write` OAuth2 scope. Admin console gains a **Tunnels** tab showing live connection status.
 - **Token-usage tracking & admin stats** — no new env vars. `GET /stats/token-usage?period=week|month|quarter|year|all` and `DELETE /stats/token-usage` (admin-only). New **Token Usage** dashboard tab with per-user breakdown.

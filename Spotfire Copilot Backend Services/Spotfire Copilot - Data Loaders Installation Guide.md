@@ -6,7 +6,7 @@
 >
 > ## Before you start: registry access is required for current images
 >
-> Current Spotfire Copilot data-loader images are distributed through the credentialed OCI registry at **`copilotoci.azurecr.io/spotfirecopilot/`**. Obtain registry credentials from Spotfire Support, then authenticate Docker before pulling images. The legacy public ECR location `public.ecr.aws/tds/` is relevant only for historical **2.3.0** deployments.
+> Current Spotfire Copilot data-loader images are distributed through the credentialed OCI registry at **`copilotoci.azurecr.io/spotfirecopilot/`**. Follow the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) to obtain credentials and authenticate Docker before pulling images. The legacy public ECR location `public.ecr.aws/tds/` is relevant only for historical **2.3.0** deployments.
 >
 > ## Milvus PDF loading fix
 >

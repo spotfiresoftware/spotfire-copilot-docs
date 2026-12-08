@@ -230,11 +230,11 @@ The Agent Registry is distributed exclusively via the **Azure Container Registry
 
 | Distribution | Registry | Authentication | Reference |
 |---|---|---|---|
-| **All versions** | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/) |
+| **All versions** | `copilotoci.azurecr.io/spotfirecopilot/` (Azure Container Registry) | **Required** — credentials issued by Spotfire Support | [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) |
 
 #### Obtain registry credentials and pull
 
-1. **Request access.** Open a case via the [Spotfire Support Portal](https://support.tibco.com) selecting **Spotfire Enterprise** as the Product and request access to the Spotfire Copilot OCI registry. Support will issue a registry username and password/token. The same credentials grant access to the orchestrator image, the Agent Registry image, and any data-loader images.
+1. **Request access.** Open a case via the [Spotfire Support Portal](https://support.tibco.com) selecting **Spotfire Server** as the product and request access to the Spotfire Copilot OCI registry. A **Spotfire Enterprise SKU** is required. Support will issue a registry username and password/token.
 2. **Log in to the registry** on every host that will pull the image (developer workstations, CI runners, and production hosts):
    ```bash
    docker login copilotoci.azurecr.io
@@ -246,7 +246,7 @@ The Agent Registry is distributed exclusively via the **Azure Container Registry
    docker pull copilotoci.azurecr.io/spotfirecopilot/agent-container:1.1.3
    ```
 
-For login command details, version policy, troubleshooting registry auth errors, and the complete artifact catalog, consult the [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/).
+For login command details, version policy, and troubleshooting registry auth errors, consult the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md).
 
 > **Cloud and Kubernetes deployments:** create an image-pull secret using your registry credentials and reference it from your deployment manifest. For example, on Kubernetes:
 > ```bash
@@ -460,7 +460,7 @@ Requirements:
 
 ## 5. Step 3 — Deploy
 
-> **Image references below pin version `1.1.3`.** All snippets pull from `copilotoci.azurecr.io/spotfirecopilot/agent-container:1.1.3`. You must already have logged in to that registry with credentials issued by Spotfire Support — see *Pulling the Docker Image* in [section 1](#1-get-the-wheel-into-your-workspace) and the [OCI Registry Access Guide](https://community.spotfire.com/articles/spotfire/oci-registry-access-guide/).
+> **Image references below pin version `1.1.3`.** All snippets pull from `copilotoci.azurecr.io/spotfirecopilot/agent-container:1.1.3`. You must already have logged in to that registry with credentials issued by Spotfire Support — see *Pulling the Docker Image* in [section 1](#1-get-the-wheel-into-your-workspace) and the [OCI Registry Access Guide](../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md).
 
 > **Key pattern for all platforms:** You deploy the **same Docker image** in every environment. The differences are the environment variables (`MCP_ENABLED`/`TUNNEL_ENABLED` for development), the volumes (mounting your custom-agents directory at `CUSTOM_WORKFLOWS_DIR`), and how you supply secrets.
 

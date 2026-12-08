@@ -142,5 +142,5 @@ Backend configuration (`DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_SQL_WA
 
 - [Databricks MCP Server Deployment Guide](Spotfire%20Copilot%20-%20Databricks%20MCP%20Server%20Deployment%20Guide.md) — deploy this server.
 - [Databricks Agent User Guide](../../agents/Spotfire%20Copilot%20-%20Databricks%20Agent%20User%20Guide.md) — the agent backed by this server.
-- [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md) — OCI login and version policy.
+- [Artifact Sources and Access](../../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) — OCI login and version policy.
 - [MCP Servers index](../README.md)

@@ -309,4 +309,4 @@ helm uninstall mcp-graphrag -n mcp-graphrag
 - [GraphRAG MCP Server User Guide](Spotfire%20Copilot%20-%20GraphRAG%20MCP%20Server%20User%20Guide.md) — the tools this server exposes.
 - [GraphRAG Corpus Loading Guide](Spotfire%20Copilot%20-%20GraphRAG%20Corpus%20Loading%20Guide.md) — load the vector store and knowledge graph.
 - [GraphRAG Agent User Guide](../../agents/Spotfire%20Copilot%20-%20GraphRAG%20Agent%20User%20Guide.md) — the agent backed by this server.
-- [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md) — OCI login and version policy.
+- [Artifact Sources and Access](../../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) — OCI login and version policy.
