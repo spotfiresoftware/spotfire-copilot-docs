@@ -32,7 +32,7 @@ The **Used by** column shows which agent each server backs. For the full pairing
 ## Common notes
 
 - Each guide covers Docker Compose and Kubernetes (Helm) deployment paths.
-- Use OCI registry credentials that can pull image artifacts — see [Artifact Sources and Access](../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md).
+- Use OCI registry credentials that can pull image artifacts — see [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md).
 - These guides standardize on the `streamable-http` MCP transport.
 
 ## Glossary

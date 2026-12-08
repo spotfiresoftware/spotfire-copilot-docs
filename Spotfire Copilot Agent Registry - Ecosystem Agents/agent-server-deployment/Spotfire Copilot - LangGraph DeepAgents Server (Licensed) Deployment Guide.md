@@ -411,5 +411,5 @@ If you deployed the stack chart and want to remove persisted state, also delete 
 
 - [OSS deployment guide](Spotfire%20Copilot%20-%20LangGraph%20DeepAgents%20Server%20%28OSS%29%20Deployment%20Guide.md) — deploy the open-source LangGraph library-based server instead of the licensed runtime.
 - [MCP Servers](../mcp-servers/README.md) — deployment guides for each backend dependency you enable.
-- [Artifact Sources and Access](../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md) — OCI login and version selection policy.
+- [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) — OCI login and version selection policy.
 - [Agent Registry Installation Guide](../../Spotfire%20Copilot%20Agent%20Registry%20-%20Domain%20Agents/Spotfire%20Copilot%20-%20Agent%20Registry%20Installation%20Guide.md) and [Installation Guide — Backend Setup](../../Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Backend%20Setup.md) — orchestrator deployment and A2A agent registration.

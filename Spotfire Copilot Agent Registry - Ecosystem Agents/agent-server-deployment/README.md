@@ -17,5 +17,5 @@ Beyond the baked-in agents, you can add **your own domain / data-source agents a
 
 ## See also
 
-- [Artifact Sources and Access](../Spotfire%20Copilot%20-%20Artifact%20Sources%20and%20Access.md) — OCI login and version policy shared by these guides.
+- [Artifact Sources and Access](../../Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md) — OCI login and version policy shared by these guides.
 - [MCP Servers](../mcp-servers/README.md) — deploy the MCP backends each agent requires before enabling it.
