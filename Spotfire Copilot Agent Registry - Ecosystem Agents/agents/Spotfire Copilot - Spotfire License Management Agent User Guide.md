@@ -8,6 +8,9 @@ The Spotfire License Management Agent is a specialist AI agent that helps admini
 
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
+- [Security and Access Control](#security-and-access-control)
+  - [Whose permissions are used](#whose-permissions-are-used)
+  - [Recommended setup](#recommended-setup)
 - [Getting Started](#getting-started)
   - [Invoking the Agent](#invoking-the-agent)
   - [What You Provide](#what-you-provide)
@@ -35,7 +38,7 @@ The agent uses a set of specialized tools to list licenses, list license functio
 
 The agent works independently of the surrounding analysis or dashboard. It does not receive marked rows, table data, or column metadata from a visualization — it only acts on the questions and instructions you type into the Spotfire Copilot Panel, and all answers come from the Spotfire Server through the agent's tools.
 
-> **Note on changes.** Some of the tools modify license assignments (assign or remove licenses for a group). The agent should be used by administrators with the appropriate permissions, and the underlying credentials configured on the MCP server determine what is actually allowed.
+> **Note on changes.** Some of the tools modify license assignments (assign or remove licenses for a group). Changes are made with the Spotfire API credentials configured on the MCP server — not with the permissions of the person typing in Copilot. Restrict the agent to administrators; see [Security and Access Control](#security-and-access-control).
 
 ## Prerequisites
 
@@ -45,6 +48,21 @@ This agent is not deployed standalone. Before you can invoke it from the Spotfir
 - **`spotfire-lic` MCP server** — the agent's tools call this MCP server at runtime. See the [Spotfire License MCP server user guide](../mcp-servers/spotfire-license/Spotfire%20Copilot%20-%20Spotfire%20License%20MCP%20Server%20User%20Guide.md) and [deployment guide](../mcp-servers/spotfire-license/Spotfire%20Copilot%20-%20Spotfire%20License%20MCP%20Server%20Deployment%20Guide.md).
 
 If either component is missing or unreachable, the agent will not appear in the Copilot Panel, or it will fail to answer with a tool-related error.
+
+## Security and Access Control
+
+### Whose permissions are used
+
+The agent does not act as the Copilot user. Every request — read or write — is sent to the Spotfire Server by the `spotfire-lic` MCP server using the single Spotfire API client configured on it (`SF_CLIENT_ID` / `SF_CLIENT_SECRET`). That client holds license-write and user-directory permissions. As a result, **anyone who can use the agent can view and change license assignments for any group**, regardless of their own Spotfire permissions.
+
+### Recommended setup
+
+1. **Make the agent available to administrators only.** By default, every agent registered with the Orchestrator is available to every Copilot user. Use the **Allowed Agents** Copilot preference to hide the agent from all non-administrator groups — see *Restricting Access to External Agents* in the [Frontend Setup guide](../../Spotfire%20Copilot%20Client%20Extension/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Frontend%20Setup.md#restricting-access-to-external-agents). Because Allowed Agents is an allow-list, list every agent the group should keep and leave this agent out.
+2. **Restrict the MCP server too, if it is registered directly.** If the `spotfire-lic` MCP server is also registered as an MCP server in the Orchestrator (not only used behind this agent), set **Allowed Groups** on that registration in the Admin Console so only your administrators' group can use it. **Allowed Agents** does not cover MCP servers.
+3. **Use a dedicated Spotfire API client.** Do not reuse the API client of another integration for the MCP server, so the license-write permission can be audited and revoked on its own.
+4. **Verify after setup.** Sign in as a non-administrator, type `/` in the Copilot panel, and confirm the agent is not listed.
+
+> **Read-only operation.** The current release of the MCP server requests write permissions for all operations, including lookups, so it cannot be run with a read-only Spotfire API client. If your users should be able to look up licenses but nobody should change them through Copilot, contact Spotfire support.
 
 ## Getting Started
 

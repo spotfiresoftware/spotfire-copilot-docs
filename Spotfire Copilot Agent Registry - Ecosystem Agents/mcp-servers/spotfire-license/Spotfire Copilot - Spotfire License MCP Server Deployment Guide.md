@@ -51,6 +51,15 @@ This guide covers Docker Compose and Kubernetes deployment paths, plus validatio
 - `TRANSPORT` (`streamable-http`)
 - `HOST`, `PORT`
 
+The Spotfire API client identified by `SF_CLIENT_ID` must be allowed to request these scopes:
+
+| Scope | Used for |
+|---|---|
+| `api.licenses.write` | All license operations — listing licenses and functions, reading user and group entitlements, and assigning or removing licenses. |
+| `user-directory.write.all` | Listing users and groups. |
+
+> **Security note.** Every call the MCP server makes — including read-only lookups — uses this API client, so anyone who can call the MCP server (directly or through the License Management Agent) acts with these permissions, not their own. Use a dedicated API client, enable `MCP_AUTH_ENABLED` for inbound calls, and restrict who can reach the server: **Allowed Groups** on the MCP server registration in the Orchestrator Admin Console, and **Allowed Agents** in the Copilot preferences for the agent. The current release requires these write scopes even for read operations; a read-only API client is not supported.
+
 Optional MCP-side auth for inbound clients:
 
 - `MCP_AUTH_ENABLED`
@@ -139,7 +148,7 @@ docker compose up -d
 | PORT | Yes | Server listening port. | 8064 |
 | TRANSPORT | Yes | MCP transport mode. Use `streamable-http` in this guide. | streamable-http |
 | SF_URL | Yes | Spotfire Server API base URL. | https://server.example.com |
-| SF_CLIENT_ID | Yes | OAuth client ID for Spotfire API access. | spotfire-lic-client |
+| SF_CLIENT_ID | Yes | OAuth client ID for Spotfire API access. The client needs the `api.licenses.write` and `user-directory.write.all` scopes (see 2.1). | spotfire-lic-client |
 | SF_CLIENT_SECRET | Yes | OAuth client secret for Spotfire API access. | replace-me |
 | MCP_AUTH_ENABLED | No | Enables inbound bearer/JWT auth for MCP endpoints. | false |
 | MCP_AUTH_TOKENS | Conditional | Comma-separated static bearer tokens. Required when auth is enabled and `MCP_AUTH_JWKS_URL` is empty. | token-a,token-b |
@@ -246,6 +255,7 @@ helm uninstall mcp-spotfire-lic -n mcp-spotfire-lic
 
 1. Spotfire auth failures:
 - Validate Spotfire OAuth credentials and admin permissions.
+- Confirm the API client is allowed the `api.licenses.write` and `user-directory.write.all` scopes. A client without them fails on every call, including reads.
 2. Mutation calls denied:
 - Confirm identity permissions for license/group management operations.
 3. Transport mismatch:
@@ -254,3 +264,5 @@ helm uninstall mcp-spotfire-lic -n mcp-spotfire-lic
 ## 9. Related Documentation
 
 See this community site's Spotfire License MCP Server overview and tools reference for mutating vs read-only tool behavior.
+
+For restricting which Copilot users can reach this server and the License Management Agent, see *Security and Access Control* in the [Spotfire License Management Agent User Guide](../../agents/Spotfire%20Copilot%20-%20Spotfire%20License%20Management%20Agent%20User%20Guide.md#security-and-access-control).

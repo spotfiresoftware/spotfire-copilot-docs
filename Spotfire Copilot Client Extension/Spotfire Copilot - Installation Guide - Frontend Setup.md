@@ -21,6 +21,7 @@
   - [Setting Preferences via Administration Manager](#setting-preferences-via-administration-manager)
   - [Preference Reference](#preference-reference)
   - [Allowed RAG Indexes Format](#allowed-rag-indexes-format)
+  - [Restricting Access to External Agents](#restricting-access-to-external-agents)
   - [Customizing the Welcome Buttons](#customizing-the-welcome-buttons)
   - [Configuring Copilot for Non-English Users (Localisation)](#configuring-copilot-for-non-english-users-localisation)
 - [Licensing](#licensing)
@@ -263,7 +264,7 @@ The following table describes all available Copilot preferences. Required prefer
 
 | Preference | Type | Default | Description |
 |-----------|------|---------|-------------|
-| **Allowed Agents** | String | *(empty)* | Whitelist of external agent names that users in this group may access. Agents are registered with the Orchestrator and appear in the `/` slash-command intent picker in the chat input. **If empty, all agents registered with the Orchestrator are available.** When set, only the listed agents are shown — use this to control which user groups have access to which agents. Format: `agent1;agent2;agent3` |
+| **Allowed Agents** | String | *(empty)* | Allow-list of external agents that users in this group may use. **If empty, all agents registered with the Orchestrator are available.** When set, only the listed agents are available — every other agent is hidden and blocked. Enter each agent's registered **name** (not its display name), separated by semicolons; matching is case-insensitive. Format: `agent1;agent2;agent3`. See *Restricting Access to External Agents* later in this section for details and an example. |
 
 ### Allowed RAG Indexes Format
 
@@ -294,6 +295,47 @@ If you segment indexes by user group and want to prevent users from guessing ano
 ```
 176a6a1d-dd19-493b-8394-257710a4db9f:Engineering Docs;e3b1ccd1-f720-4644-a377-74fcbd996fd5:Safety Docs
 ```
+
+### Restricting Access to External Agents
+
+Some external agents are intended for a subset of users only — for example, the Spotfire License Management Agent can change license assignments on the Spotfire Server and should normally be available to administrators only. Use the **Allowed Agents** preference to control which groups can use which agents.
+
+#### How Allowed Agents works
+
+- **It is an allow-list, not a block-list.** An empty value allows every agent. As soon as you enter a value, only the agents you list are available to that group. To hide one agent, list all the *other* agents the group should keep.
+- **Use the agent's registered name.** Enter the name the agent was registered with in the Orchestrator (shown on the **A2A Agents** tab of the Admin Console), not the display name shown in the Copilot panel. Names are separated by semicolons and matched case-insensitively.
+- **It is set per group.** Like other Copilot preferences, it is resolved through the Spotfire group hierarchy (see *Preference hierarchy* under *Checking Active Preferences with `/status`*).
+
+When an agent is not on a user's list:
+
+- it is not shown in the `/` intent picker or in the list of available commands,
+- Copilot does not route questions to it automatically, and
+- invoking it directly returns *"Agent **&lt;name&gt;** is not permitted. Contact your administrator."*
+
+#### Example: make an agent available to administrators only
+
+Suppose the Orchestrator has three agents registered — `sf_lib_agent`, `support_agent`, and `sf_lic_agent` — and only members of the `Copilot Admins` group should use `sf_lic_agent`.
+
+| Group | Allowed Agents value |
+|-------|----------------------|
+| **Everyone** | `sf_lib_agent;support_agent` |
+| **Copilot Admins** | `sf_lib_agent;support_agent;sf_lic_agent` |
+
+> **Important:** Set the value **explicitly** on the administrators' group. A group with no value inherits the value from its parent group, so an administrators' group left empty will inherit the restricted list from **Everyone**.
+
+To verify:
+
+1. Sign in as a user who is **not** an administrator, open a new conversation, and type `/`. The restricted agent should not appear in the intent picker.
+2. Ask a question the restricted agent would normally answer, and confirm it is not routed to that agent.
+3. Repeat as an administrator and confirm the agent is available.
+
+> **Note:** Preference changes are loaded when a session starts. After changing **Allowed Agents**, close and reopen Spotfire Analyst (or sign out and back in to Web Player) before testing.
+
+#### What Allowed Agents does not cover
+
+- **Agents only.** **Allowed Agents** applies to agents. MCP servers registered directly with the Orchestrator are controlled separately — restrict them with **Allowed Groups** on the MCP server registration in the Admin Console.
+- **The Spotfire client only.** The preference is enforced by the Copilot extension in Spotfire Analyst and Web Player. It does not restrict callers that use the Orchestrator API directly with their own OAuth2 credentials — keep Orchestrator client credentials limited to the Spotfire installation.
+- **Agent capabilities.** Restricting who can use an agent does not change what the agent can do. For agents that can modify systems (such as the License Management Agent), also review the permissions of the credentials the agent's MCP server uses.
 
 ### Customizing the Welcome Buttons
 
@@ -594,6 +636,8 @@ To query a knowledge base, type `@` in the chat input. A picker will appear list
 
 Copilot 2.3 supports **external agents** — specialized AI agents registered with the Orchestrator that can handle domain-specific tasks. If your administrator has configured agents, you invoke one by typing `/` in the chat input and selecting the agent (e.g. `/AgentName`) from the intent picker that appears, then typing your question. The Copilot routes that message directly to the chosen agent through the Orchestrator instead of running the default intent-detection flow.
 
+Which agents you see depends on your group membership — your administrator can limit agents per group with the **Allowed Agents** preference (see *Restricting Access to External Agents*).
+
 ### Supported Features
 
 Spotfire Copilot 2.3 supports the following capabilities:
@@ -803,6 +847,7 @@ Common mismatches to look for:
 
 | Date | Author(s) | Copilot Version | Changes |
 |------|-----------|----------------|---------|
+| 16-December-2026 | Raghava Adarsh Mandarapu | 2.3.4 | Added *Restricting Access to External Agents*: allow-list semantics of **Allowed Agents**, registered-name matching, per-group example for admin-only agents (with the explicit-value-on-admin-group caveat), verification steps, and scope limits (agents only, client-side enforcement). Updated the **Allowed Agents** preference row and the *External Agents* usage section to reference it. |
 | 23-June-2026 | Andrew Berridge | 2.3.4 | Removed all references to the obsolete ⋮ (three-dot) menu: replaced the *Modes and RAG Indexes* section with *Using Knowledge Bases* (describes the `@` per-message knowledge base picker); updated Supported Features table rows for Knowledge Base, Explain Visualization, and Explain Page; updated Troubleshooting to reference the new-conversation pencil icon instead of ⋮ → New Topic. |
 | 22-June-2026 | Andrew Berridge | 2.3.4 | Added *Checking Active Preferences with `/status`* to the Troubleshooting section: describes the `/status` diagnostic command, the table of effective runtime values it displays, and guidance on diagnosing Spotfire preference group hierarchy mismatches. |
 | 18-June-2026 | Andrew Berridge | 2.3.4 | Corrected the External Agents description: agents are invoked via the `/` slash-command intent picker in the chat input, not from the mode selector. Updated both the **Allowed Agents** preference description and the *External Agents* section under *First Usage of Copilot*. |
