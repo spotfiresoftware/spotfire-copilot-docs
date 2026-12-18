@@ -1,0 +1,5 @@
+deepagents.env
+platform.env
+*.env.bak
+deploy/
+__pycache__/

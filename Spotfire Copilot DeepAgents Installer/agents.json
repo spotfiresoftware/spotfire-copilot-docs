@@ -1,0 +1,18 @@
+{
+  "_source": "spot-mcp-and-agents/agents/deepagents/manifest/agents.builtin.yaml",
+  "agents": [
+    {"id": "osdu_agent", "prefix": "OSDU", "label": "OSDU data platform (wells, schemas, lineage)"},
+    {"id": "dv_agent", "prefix": "DV", "label": "Data Virtualization (OData)"},
+    {"id": "sf_lib_md_agent", "prefix": "SFLIB", "label": "Spotfire Library metadata"},
+    {"id": "sf_lic_agent", "prefix": "SFLIC", "label": "Spotfire License management"},
+    {"id": "tavily_agent", "prefix": "TAVILY", "label": "Tavily web search", "saas": true},
+    {"id": "milvus_agent", "prefix": "MILVUS", "label": "Milvus vector search"},
+    {"id": "ddr_agent", "prefix": "DDR", "label": "Daily Drilling Reports (Neo4j)"},
+    {"id": "databricks_genie_agent", "prefix": "GENIE", "label": "Databricks Genie", "saas": true},
+    {"id": "snowflake_agent", "prefix": "SNOWFLAKE", "label": "Snowflake (Cortex)", "saas": true},
+    {"id": "support_agent", "prefix": "SUPPORT", "label": "Support account health"},
+    {"id": "graphrag_agent", "prefix": "GRAPHRAG", "label": "Spotfire documentation (GraphRAG)"},
+    {"id": "semantica_oil_gas_agent", "prefix": "SEMANTICA_OILGAS", "label": "Semantica Oil & Gas data model"},
+    {"id": "auto_ontology_agent", "prefix": "AUTO_ONTOLOGY", "label": "NVIDIA Auto Ontology"}
+  ]
+}

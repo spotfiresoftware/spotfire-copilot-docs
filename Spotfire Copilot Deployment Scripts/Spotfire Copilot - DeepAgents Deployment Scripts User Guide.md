@@ -1,5 +1,10 @@
 # Spotfire Copilot - DeepAgents Deployment Scripts User Guide
 
+> **Legacy.** Use the new
+> [DeepAgents Installer](../Spotfire%20Copilot%20DeepAgents%20Installer/Spotfire%20Copilot%20-%20DeepAgents%20Installer%20User%20Guide.md)
+> (`./install.sh` / `.\install.ps1`), which deploys to Docker Compose, Kubernetes, AWS ECS and Azure Container Apps.
+> These scripts will be removed in a later release.
+
 Interactive helper scripts that generate the DeepAgents OSS server deployment
 configuration (Docker Compose **or** Kubernetes/Helm), wire up optional agents
 and their MCP servers, and manage image-tag upgrades.

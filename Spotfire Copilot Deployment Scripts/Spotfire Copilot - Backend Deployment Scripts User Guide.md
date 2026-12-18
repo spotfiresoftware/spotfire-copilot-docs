@@ -1,5 +1,10 @@
 # Spotfire Copilot - Backend Deployment Scripts User Guide
 
+> **Legacy.** For the Orchestrator and Admin Console, use the new
+> [Installer](../Spotfire%20Copilot%20Installer/Spotfire%20Copilot%20-%20Installer%20User%20Guide.md)
+> (`./install.sh` / `.\install.ps1`). These scripts remain available for RAG, the Data Loader and the
+> Agent Registry until those components move to the installer, and will be removed after that.
+
 Interactive helper scripts that generate **Spotfire Copilot backend** deployment configuration 
 and optionally deploy directly. Supports Docker Compose (single-host), AWS ECS/Fargate, and 
 Azure Container Apps. The scripts produce environment files and (for single-host) a `docker-compose.yml`, 

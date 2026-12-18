@@ -31,7 +31,7 @@ This is the required baseline. Follow it in order:
 
 Before deploying, request credentials and authenticate using the **[OCI Registry Access Guide](Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md)**.
 
-1. **[Backend Setup](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Backend%20Setup.md)** — stand up the orchestrator (required first).
+1. **[Backend Setup](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Backend%20Setup.md)** — stand up the orchestrator (required first). The **[Installer](Spotfire%20Copilot%20Installer/Spotfire%20Copilot%20-%20Installer%20User%20Guide.md)** (`./install.sh` / `.\install.ps1`) deploys the Orchestrator and Admin Console on Docker Compose, Kubernetes, AWS ECS or Azure Container Apps from one configuration.
 2. **[Admin Console](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Admin%20Console%20Guide.md)** — create users and OAuth2 clients, then operate the deployment.
 3. **[Data Loaders](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Data%20Loaders%20Installation%20Guide.md)** — populate the knowledge base for RAG.
 4. **[Frontend Setup](Spotfire%20Copilot%20Client%20Extension/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Frontend%20Setup.md)** — enable the Copilot panel in Spotfire clients.
@@ -44,7 +44,7 @@ Extend a running deployment with pre-built, domain-targeted agents:
 
 1. **[Agent Registry Overview](Spotfire%20Copilot%20-%20Agent%20Registry%20Overview.md)** — understand the registry containers and what each hosts.
 2. **[Agent Registry Installation Guide](Spotfire%20Copilot%20Agent%20Registry%20-%20Domain%20Agents/Spotfire%20Copilot%20-%20Agent%20Registry%20Installation%20Guide.md)** — host the Domain Agents container.
-3. **[Ecosystem Agents](Spotfire%20Copilot%20Agent%20Registry%20-%20Ecosystem%20Agents/README.md)** — deploy the LangGraph DeepAgents server (OSS or Licensed) and the MCP servers that back each agent.
+3. **[Ecosystem Agents](Spotfire%20Copilot%20Agent%20Registry%20-%20Ecosystem%20Agents/README.md)** — deploy the LangGraph DeepAgents server (OSS or Licensed) and the MCP servers that back each agent. The **[DeepAgents Installer](Spotfire%20Copilot%20DeepAgents%20Installer/Spotfire%20Copilot%20-%20DeepAgents%20Installer%20User%20Guide.md)** (`./install.sh` / `.\install.ps1`) deploys the OSS server on Docker Compose, Kubernetes, AWS ECS or Azure Container Apps from one `deepagents.env`.
 
 ### 🛠️ I'm building my own agents (developer)
 
@@ -64,6 +64,7 @@ The complete set of guides, grouped by the component they cover.
 The server-side orchestrator and its companion services. Located in [Spotfire Copilot Backend Services/](Spotfire%20Copilot%20Backend%20Services).
 
 - **[OCI Registry Access Guide](Spotfire%20Copilot%20-%20OCI%20Registry%20Access%20Guide.md)** — Request access, authenticate, validate artifact pulls, and select versions for deployment.
+- **[Installer User Guide](Spotfire%20Copilot%20Installer/Spotfire%20Copilot%20-%20Installer%20User%20Guide.md)** — Configuration-driven installer for the Orchestrator and Admin Console: one `copilot.env` / `platform.env`, standard or guided (`--interactive`) mode on Linux, macOS and Windows, automatic credentials, PostgreSQL creation, deployment to Docker Compose, Kubernetes (Helm), AWS ECS or Azure Container Apps, and post-install verification. *Applies to: Orchestrator / Admin Console 2.3.8, chart 0.3.5.*
 - **[Installation Guide — Backend Setup](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Installation%20Guide%20-%20Backend%20Setup.md)** — Deploy the orchestrator: generate credentials, choose an LLM provider, configure the knowledge base, and deploy with Docker across Azure, GCP, AWS, or Kubernetes, followed by verification and post-deployment setup. *Applies to: Orchestrator Service (versions 2.3.0–2.3.5).*
 - **[Admin Console Guide](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Admin%20Console%20Guide.md)** — Day-to-day operation of the admin console for customer administrators: managing users, OAuth2 clients, conversations, RAG indexes, and system health. *Applies to: Admin Console (versions 2.3.0–2.3.4).*
 - **[Data Loaders Installation Guide](Spotfire%20Copilot%20Backend%20Services/Spotfire%20Copilot%20-%20Data%20Loaders%20Installation%20Guide.md)** — Install and configure the data-loader services that ingest documents into the knowledge base: image selection, LLM and embedding providers, supported vector databases, and document preparation. *Applies to: Data Loader Services (versions 2.3.0–2.3.4).*

@@ -1,0 +1,8 @@
+{
+  "default_image_tag": "1.0.9",
+  "default_chart_version": "0.3.5",
+  "image_tags": ["1.0.9"],
+  "chart_compatibility": {
+    "0.3.5": ["1.0.9"]
+  }
+}

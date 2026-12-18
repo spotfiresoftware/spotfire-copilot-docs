@@ -1,0 +1,6 @@
+copilot.env
+platform.env
+*.env.bak
+deploy/
+.venv/
+__pycache__/
